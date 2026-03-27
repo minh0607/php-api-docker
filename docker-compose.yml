@@ -1,0 +1,9 @@
+services:
+  php-api:
+    image: php-apache-mysql
+    container_name: php-api
+    volumes:
+      - ./html:/var/www/html
+    ports:
+      - "8089:80"
+    restart: unless-stopped
