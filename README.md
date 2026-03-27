@@ -1,13 +1,15 @@
 # PHP API Docker
 
-Lightweight PHP 8.2 + Apache container with MySQL/MariaDB support. Designed for offline/air-gapped environments.
+PHP 8.3 + Apache container with MySQL/MariaDB and MS SQL Server support. Designed for offline/air-gapped environments.
 
 ## Includes
 
-- PHP 8.2
+- PHP 8.3
 - Apache web server
-- `mysqli` extension
+- `mysqli` extension (MySQL/MariaDB)
 - `pdo` + `pdo_mysql` extensions
+- `sqlsrv` + `pdo_sqlsrv` extensions (MS SQL Server)
+- `msodbcsql18` ODBC driver
 - `mod_rewrite` enabled
 
 ## Quick Start (Online)
@@ -54,10 +56,18 @@ Edit `docker-compose.yml`, change `8089:80` to your preferred port.
 ### Add PHP files
 Put all PHP files in the `html/` folder. They are mounted into the container at `/var/www/html`.
 
-### Connect to database
-In your PHP code:
+### Connect to MySQL/MariaDB
 ```php
 $conn = new mysqli("DB_HOST", "DB_USER", "DB_PASS", "DB_NAME");
+```
+
+### Connect to MS SQL Server
+```php
+$conn = sqlsrv_connect("DB_HOST", [
+    "Database" => "DB_NAME",
+    "UID" => "DB_USER",
+    "PWD" => "DB_PASS"
+]);
 ```
 
 - If database is on the same machine: use the host machine's IP (not `localhost`)
